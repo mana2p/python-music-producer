@@ -1,6 +1,10 @@
 # python-music-producer
 
-Python（`numpy` / `scipy`）のデジタル信号処理（DSP）で、楽曲解析・音源合成・編曲・ミキシング・マスタリング・品質検証を行うためのエージェントスキル。
+軽量な Python（`numpy` / `scipy`）のデジタル信号処理（DSP）を中心に、楽曲解析・音源合成・編曲・ヒューマナイズ・スコア監査・ミキシング・マスタリング・品質検証を行うためのエージェントスキル。
+
+- 標準構成は **Pure Python（`numpy` / `scipy`）のみ** で動作します（Surge XT・FluidSynth・大型サンプルバンクは同梱・導入しません）。
+- 環境にローカルの **VST3 音源・エフェクト** がインストールされている場合のみ、オプションとして `references/vst3-optional.md` のパターンで併用できます。
+- CC0 サウンドバンクや Surge XT（Airwindows FX）を使ったゼロからのオリジナル器楽曲・ゲームループ制作は、別スキル `music-production`（`owoevan-dev/music-skill`）との併用を想定しています。
 
 ## 主な対応入力・ワークフロー
 
@@ -18,10 +22,13 @@ python-music-producer/
 ├── .gitignore
 ├── references/
 │   ├── analysis-and-transcription.md    # オフセット特定・シャッフル判定・FFTクロマ・YIN・SVP/MIDI解析
+│   ├── composition-and-performance.md   # 単調/硬直診断・エネルギー設計・軽量Pure Pythonヒューマナイズ
 │   ├── dsp-synth-recipes.md             # PolyBLEPオシレータ・各楽器DSP合成レシピ
-│   └── mixing-and-mastering.md          # 位相修復・ノイズ除去・減算EQ・BS.1770-4マスタリング・検証
+│   ├── mixing-and-mastering.md          # 位相修復・ノイズ除去・減算EQ・BS.1770-4マスタリング・検証
+│   └── vst3-optional.md                 # オプション：ローカルVST3音源・エフェクト最小ブリッジ
 └── scripts/
     ├── inspect_audio.py                 # BPM・シャッフル・オフセット・キー推定CLI
+    ├── review_score.py                  # 標準ライブラリのみのレンダリング前スコア監査CLI
     └── verify_master.py                 # 書き出しWAVの自動音響メトリクス検証CLI
 ```
 
@@ -41,6 +48,15 @@ git clone https://github.com/mana2p/python-music-producer.git .agents/skills/pyt
 - Python 3.10 以降（仮想環境 `.venv` での運用を推奨）
 - `numpy` / `scipy`
 - `ffmpeg`（MP3 書き出し・試聴用変換）
+
+## 関連プロジェクト・併用によるクオリティ向上
+
+本スキルは Pure Python（`numpy` / `scipy`）単体で軽量に動作する前提ですが、以下のツール・スキルを併用することで音色や表現のクオリティを引き上げられる可能性があります。
+
+- **[DawDreamer](https://github.com/DBraun/DawDreamer)**（`https://github.com/DBraun/DawDreamer`）
+  - Python からローカルの VST3 音源・エフェクト・FAUST DSP をオフライン処理できる DAW エンジンです。環境に手持ちの VST3（生楽器系ライブラリやリバーブ・サチュレータ等）がある場合、`references/vst3-optional.md` の手順で該当パートやバスへ組み込めます。
+- **[music-skill (`music-production`)](https://github.com/owoevan-dev/music-skill)**（`https://github.com/owoevan-dev/music-skill`）
+  - CC0 サウンドバンク（SF2/SF3/SFZ）と Surge XT（Airwindows FX を含む）を用いて、オリジナル器楽曲・ゲームループをノート単位で作編曲・レンダリングする別スキルです。`music-skill` で書き出したインストステムに RVC / Synthesizer V ボーカルを合わせ、本スキルで MIX・マスタリングする連携もできます。
 
 ## 注意
 
